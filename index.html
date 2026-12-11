@@ -528,7 +528,7 @@ function renderSeq(){
   const nf = state.nf, n = nf.items.filter(x=>!x.clone).length, hasPed = nf.items.some(i=>i.nItemPed);
   $('#nfhead1').innerHTML = nfHead();
   $('#seqCount').textContent = `${n} ${n===1?'linha':'linhas'} na NF`;
-  $('#seqMsg').innerHTML = `A NF ${esc(nf.nNF)} tem <b>${n} ${n===1?'linha':'linhas'} de item</b>. Informe, para cada linha, o número do item no pedido${nf.pedido?' '+esc(nf.pedido):''} (SAP / invoice).` + (hasPed ? ' O XML traz o item do pedido; ele já foi preenchido.' : '');
+  $('#seqMsg').innerHTML = `A NF ${esc(nf.nNF)} tem <b>${n} ${n===1?'linha':'linhas'} de item</b>. Informe, para cada linha, o número do item no pedido${nf.pedido?' '+esc(nf.pedido):''} (SAP / invoice).` + (hasPed ? ' O XML traz o item do pedido: use o botão "Item do pedido no XML" se quiser preencher com ele.' : '');
   $('#btnFillPed').hidden = !hasPed;
   $('#seqList').innerHTML = `<div class="seqrow hd"><span>Linha NF</span><span>Produto</span><span style="text-align:right">Valor</span><span style="text-align:center">Qtd</span><span style="text-align:center">Item no pedido</span><span></span></div>` +
     nf.items.map((it,i) => `<div class="seqrow">
@@ -717,7 +717,7 @@ $('#btnXlsx').addEventListener('click', () => {
 async function loadText(text){
   try { state.nf = parseNFe(text); $('#upErr').hidden = true;
     const anyST = state.nf.items.some(i => i.hasST);
-    state.nf.items.forEach(it => { it.seq = it.nItemPed ? parseInt(it.nItemPed,10) : null; it.semST = anyST && !it.hasST; });
+    state.nf.items.forEach(it => { it.seq = null; it.semST = anyST && !it.hasST; });
     await restoreSeq();
     go(2);
   } catch(err){ $('#upErr').textContent = err.message; $('#upErr').hidden = false; }
